@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 
+import { preferredTrackIndex, rememberTrack } from "@/lib/player-preferences";
+
 type Track = {
   id: string;
   title: string;
@@ -11,6 +13,12 @@ type Track = {
 };
 
 const FALLBACK_TRACKS: Track[] = [
+  {
+    id: "find-your-way",
+    title: "Find Your Way",
+    src: "/audio/Find-Your-Way-Andre-Washington.mp3",
+    artist: "Andre Washington",
+  },
   {
     id: "coming-over-yesterday",
     title: "Coming Over Yesterday",
@@ -53,31 +61,37 @@ export default function PlaylistAudioPlayer() {
   };
 
   useEffect(() => {
+    let cancelled = false;
+    const applyTracks = (nextTracks: Track[]) => {
+      // A late response or failure must never replace an explicit user choice.
+      if (cancelled || hasInteracted.current) return;
+      setTracks(nextTracks);
+      setCurrentIndex(preferredTrackIndex(nextTracks));
+    };
     const loadTracks = async () => {
       try {
         const response = await fetch("/tracks.json", { cache: "no-store" });
         if (!response.ok) {
-          setTracks(FALLBACK_TRACKS);
+          applyTracks(FALLBACK_TRACKS);
           return;
         }
-        const data = (await response.json()) as Track[];
-        const sanitizedTracks = Array.isArray(data)
+        const data: unknown = await response.json();
+        const sanitizedTracks: Track[] = Array.isArray(data)
           ? data.filter(
-              (track) =>
+              (track): track is Track =>
                 typeof track?.id === "string" &&
                 typeof track?.title === "string" &&
                 typeof track?.src === "string",
             )
           : [];
-        if (hasInteracted.current) return;
-        setTracks(sanitizedTracks.length > 0 ? sanitizedTracks : FALLBACK_TRACKS);
-        setCurrentIndex(0);
+        applyTracks(sanitizedTracks.length > 0 ? sanitizedTracks : FALLBACK_TRACKS);
       } catch {
-        setTracks(FALLBACK_TRACKS);
+        applyTracks(FALLBACK_TRACKS);
       }
     };
 
     void loadTracks();
+    return () => { cancelled = true; };
   }, []);
 
   const currentTrack = useMemo(() => tracks[currentIndex], [tracks, currentIndex]);
@@ -107,6 +121,7 @@ export default function PlaylistAudioPlayer() {
       const audio = audioRef.current;
 
       hasInteracted.current = true;
+      rememberTrack(tracks[wrappedIndex].id);
       if (shouldPlay) setHasStarted(true);
       audio?.pause();
       flushSync(() => setCurrentIndex(wrappedIndex));
@@ -199,7 +214,7 @@ export default function PlaylistAudioPlayer() {
               aria-label={`${currentTrack.title} audio controls`}
               onContextMenu={(event) => event.preventDefault()}
               onEnded={handleEnded}
-              onPlay={() => { setHasStarted(true); setIsPlaying(true); }}
+              onPlay={() => { rememberTrack(currentTrack.id); setHasStarted(true); setIsPlaying(true); }}
               onPause={() => setIsPlaying(false)}
             />
             <div className="player-skip">

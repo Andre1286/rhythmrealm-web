@@ -11,16 +11,27 @@ import { motionComicTitle, motionComicWatchPath } from "@/lib/motionComic";
 import { absoluteUrl, SITE_DESCRIPTION, SITE_HOME_URL, SITE_TITLE } from "@/lib/seo";
 
 const featuredSong = {
-  id: "coming-over-yesterday",
-  title: "Coming Over Yesterday",
-  artist: "Terry T Productions featuring Andre Washington",
-  duration: "3:23",
-  cover: "/coming-over-yesterday-cover.jpg",
+  id: "find-your-way",
+  title: "Find Your Way",
+  artist: "Andre Washington",
+  duration: "2:30",
+  cover: "/find-your-way/Find-Your-Way-Andre-Washington-Featured.jpg",
   description:
-    "“Coming Over Yesterday” is a soulful pop love song by Terry T Productions featuring Andre Washington, built around devotion, timing, and being there before the moment even asks.",
+    "A wish for love to find its way, even when two people are walking different roads.",
+  href: "/find-your-way",
 };
 
 const secondarySongs = [
+  {
+    id: "coming-over-yesterday",
+    title: "Coming Over Yesterday",
+    artist: "Terry T Productions featuring Andre Washington",
+    cover: "/coming-over-yesterday-cover.jpg",
+    description:
+      "“Coming Over Yesterday” is a soulful pop love song by Terry T Productions featuring Andre Washington, built around devotion, timing, and being there before the moment even asks.",
+    primaryHref: "/blog/coming-over-yesterday",
+    primaryLabel: "Read Story & Lyrics",
+  },
   {
     id: "trying-to-let-you-go",
     title: "Trying to Let You Go",
@@ -85,15 +96,19 @@ export default function Home() {
       {
         "@type": "MusicRecording",
         name: featuredSong.title,
-        duration: "PT3M23S",
-        byArtist: { "@type": "Organization", name: "Terry T Productions" },
-        contributor: { "@type": "Person", name: "Andre Washington" },
-        url: absoluteUrl("/blog/coming-over-yesterday"),
+        duration: "PT2M30S",
+        byArtist: { "@type": "Person", name: featuredSong.artist },
+        url: absoluteUrl(featuredSong.href),
       },
       ...secondarySongs.map((song) => ({
         "@type": "MusicRecording",
         name: song.title,
-        byArtist: { "@type": "Person", name: song.artist },
+        byArtist: song.id === "coming-over-yesterday"
+          ? { "@type": "Organization", name: "Terry T Productions" }
+          : { "@type": "Person", name: song.artist },
+        ...(song.id === "coming-over-yesterday"
+          ? { duration: "PT3M23S", contributor: { "@type": "Person", name: "Andre Washington" } }
+          : {}),
         url: absoluteUrl(song.primaryHref),
       })),
       {
@@ -121,7 +136,7 @@ export default function Home() {
             <p className={styles.eyebrow}>Enter Rhythm Realm</p>
             <h1 id="home-heading" className={styles.heroTitle}>Pop Music With Rhythm and Soul.</h1>
             <p className={styles.intro}>Original music. Human stories.<br />The official music home of Andre Washington.</p>
-            <button type="button" data-rhythm-realm-track={featuredSong.id} className={playButtonClass} aria-label="Listen Now — play Coming Over Yesterday">
+            <button type="button" data-rhythm-realm-track={featuredSong.id} className={playButtonClass} aria-label={`Listen Now — play ${featuredSong.title}`}>
               Listen Now <span aria-hidden="true">↗</span>
             </button>
             <RhythmRealmLink href="#music" target="_self" className={styles.releaseLink}>
@@ -131,14 +146,15 @@ export default function Home() {
           <figure className={styles.coverScene}>
             <Image
               src={featuredSong.cover}
-              alt="Coming Over Yesterday cover artwork"
-              width={1254}
-              height={1254}
+              alt={`${featuredSong.title} — Andre Washington featured artwork`}
+              width={1280}
+              height={720}
+              unoptimized
               sizes="(max-width: 599px) 280px, (max-width: 899px) 440px, (max-width: 1280px) 46vw, 570px"
               priority
               className={styles.cover}
             />
-            <figcaption className={styles.coverCaption}>The sound of showing up.</figcaption>
+            <figcaption className={styles.coverCaption}>Andre Washington</figcaption>
           </figure>
         </section>
 
@@ -146,10 +162,10 @@ export default function Home() {
           <div>
             <p className={styles.eyebrow}>01 / Feel the song</p>
             <h2 id="featured-music-heading" className={styles.songTitle}>{featuredSong.title}</h2>
-            <p className={styles.credit}>Terry T Productions <span>featuring Andre Washington</span></p>
+            <p className={styles.credit}>{featuredSong.artist}</p>
           </div>
           <div className={styles.featuredAction}>
-            <p className={styles.bodyCopy}>A soulful pop love song about devotion, timing, and being there before the moment even asks.</p>
+            <p className={styles.bodyCopy}>{featuredSong.description}</p>
             <div className={styles.actions}>
               <button type="button" data-rhythm-realm-track={featuredSong.id} className={playButtonClass} aria-label={`Play ${featuredSong.title}`}>
                 Play the song <span className={styles.duration}>{featuredSong.duration}</span>
@@ -163,10 +179,10 @@ export default function Home() {
           <div className={styles.storyCopy}>
             <p className={styles.eyebrow}>02 / Behind the music</p>
             <h2 id="story-heading" className={styles.sceneTitle}>A song begins<br />with a feeling.</h2>
-            <p className={styles.bodyCopy}>Go inside the modern love story behind “Coming Over Yesterday” — the creative notes, the people who made it, and the words at its heart.</p>
+            <p className={styles.bodyCopy}>Go deeper into the featured song&apos;s story, creative notes, credits, and complete lyrics.</p>
             <div className={styles.actions}>
-              <RhythmRealmLink href="/blog/coming-over-yesterday" target="_self" className={outlineButtonClass}>Read the Story <span aria-hidden="true">↗</span></RhythmRealmLink>
-              <RhythmRealmLink href="/blog/coming-over-yesterday#coming-over-yesterday-lyrics" target="_self" className={outlineButtonClass}>Read the lyrics</RhythmRealmLink>
+              <RhythmRealmLink href={`${featuredSong.href}#story-behind-the-song`} target="_self" className={outlineButtonClass}>Read the Story <span aria-hidden="true">↗</span></RhythmRealmLink>
+              <RhythmRealmLink href={`${featuredSong.href}#lyrics`} target="_self" className={outlineButtonClass}>Read the lyrics</RhythmRealmLink>
             </div>
           </div>
           <aside className={styles.artist} aria-labelledby="artist-heading">
