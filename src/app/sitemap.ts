@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/trying-to-let-you-go", priority: 0.95 },
     { path: "/lyrics/do-you-ever-wonder", priority: 0.9 },
     { path: "/lyrics/trying-to-let-you-go", priority: 0.9 },
+    { path: "/lyrics/if-only-for-the-love", priority: 0.9 },
     { path: "/comics/the-artist-nobody-heard", priority: 0.9 },
     { path: "/blog", priority: 0.85 },
     { path: "/music", priority: 0.8 },

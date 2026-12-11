@@ -45,7 +45,8 @@ const featuredTracks: ComponentProps<typeof MusicTrackCard>[] = [
   {
     id: "track-2",
     anchorId: "if-only-for-the-love",
-    href: "/contact",
+    href: "/lyrics/if-only-for-the-love",
+    buttonLabel: "Read Official Lyrics",
     cover: "/rhythm-realm-logo.png",
     description:
       "A Rhythm Realm track from Andre Washington with heart, melody, and direct-to-listener energy.",
