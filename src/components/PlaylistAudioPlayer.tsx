@@ -40,7 +40,7 @@ const FALLBACK_TRACKS: Track[] = [
   {
     id: "track-2",
     title: "If Only for the Love",
-    src: "/audio/if-only-for-the-love-remastered.mp3",
+    src: "/audio/if-only-for-the-love-2026-master.mp3",
     artist: "Andre Washington",
   },
 ];
