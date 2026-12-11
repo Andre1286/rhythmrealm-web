@@ -63,8 +63,8 @@ const secondarySongs = [
     cover: "/rhythm-realm-logo.png",
     description:
       "A Rhythm Realm track from Andre Washington with heart, melody, and direct-to-listener energy.",
-    primaryHref: "/contact",
-    primaryLabel: "Ask for Updates",
+    primaryHref: "/lyrics/if-only-for-the-love",
+    primaryLabel: "Read Official Lyrics",
   },
 ];
 
