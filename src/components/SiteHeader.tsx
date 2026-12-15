@@ -14,7 +14,7 @@ const navLinks = [
 export default function SiteHeader() {
   return (
     <header className="border-b border-white/10 bg-black/90 text-white backdrop-blur">
-      <div className="mx-auto flex w-full max-w-6xl flex-col gap-4 px-5 py-4 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
+      <div className="mx-auto flex w-full max-w-6xl flex-col gap-2 px-4 pt-3 pb-2 sm:gap-4 sm:px-6 sm:py-4 lg:flex-row lg:items-center lg:justify-between">
         <RhythmRealmLink href="/" target="_self" className="flex items-center gap-3">
           <Image
             src="/rhythm-realm-logo.png"
@@ -35,15 +35,15 @@ export default function SiteHeader() {
         </RhythmRealmLink>
 
         <nav aria-label="Primary navigation">
-          <ul className="flex flex-wrap items-center gap-1 text-sm text-white/72 sm:gap-2">
+          <ul className="flex flex-wrap items-center justify-between text-[13px] text-white/80 sm:justify-start sm:gap-2 sm:text-sm">
             {navLinks.map((link) => (
               <li key={link.href}>
                 <RhythmRealmLink
                   href={link.href}
                   target="_self"
-                  className={`inline-flex rounded-full border px-3 py-2 transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-100 ${
+                  className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-full border px-1.5 py-2 sm:min-h-0 sm:px-3 motion-safe:transition-colors motion-safe:duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-100 ${
                     link.href === INSIDERS_SIGNUP_HREF
-                      ? "border-cyan-200/30 font-semibold text-cyan-100 hover:bg-cyan-100 hover:text-black"
+                      ? "max-sm:px-2.5 border-cyan-200/40 font-semibold text-cyan-100 hover:bg-cyan-100 hover:text-black"
                       : "border-transparent hover:border-white/20 hover:bg-white/10 hover:text-white"
                   }`}
                 >

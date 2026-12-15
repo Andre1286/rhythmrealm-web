@@ -7,7 +7,7 @@ import PlaylistAudioPlayer from "@/components/PlaylistAudioPlayer";
 import RhythmRealmLink from "@/components/RhythmRealmLink";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
-import { motionComicTitle, motionComicWatchPath } from "@/lib/motionComic";
+import { motionComicIssues, motionComicTitle, motionComicWatchPath } from "@/lib/motionComic";
 import { absoluteUrl, SITE_DESCRIPTION, SITE_HOME_URL, SITE_TITLE } from "@/lib/seo";
 
 const featuredSong = {
@@ -80,6 +80,7 @@ export const metadata: Metadata = {
   },
 };
 
+const comicPoster = motionComicIssues[0];
 const playButtonClass = styles.primaryButton;
 const outlineButtonClass = styles.textLink;
 
@@ -137,7 +138,7 @@ export default function Home() {
             <h1 id="home-heading" className={styles.heroTitle}>Pop Music With Rhythm and Soul.</h1>
             <p className={styles.intro}>Original music. Human stories.<br />The official music home of Andre Washington.</p>
             <button type="button" data-rhythm-realm-track={featuredSong.id} className={playButtonClass} aria-label={`Listen Now — play ${featuredSong.title}`}>
-              Listen Now <span aria-hidden="true">↗</span>
+              Listen Now
             </button>
             <RhythmRealmLink href="#music" target="_self" className={styles.releaseLink}>
               Discover the featured song <span aria-hidden="true">↓</span>
@@ -205,11 +206,19 @@ export default function Home() {
               <h2 id="comic-heading" className={styles.comicTitle}>{motionComicTitle}</h2>
               <p className={styles.bodyCopy}>Follow Julian as he searches for a way to protect his artistic voice and reach the listeners who connect with his music.</p>
               <div className={styles.actions}>
-                <RhythmRealmLink href={motionComicWatchPath} target="_self" className={playButtonClass}>
+                <RhythmRealmLink href={motionComicWatchPath} target="_self" className={styles.videoButton}>
                   Watch the motion comic
                 </RhythmRealmLink>
               </div>
             </div>
+            <Image
+              src={comicPoster.posterPath}
+              alt=""
+              width={comicPoster.width}
+              height={comicPoster.height}
+              sizes="(max-width: 899px) 95vw, (max-width: 1280px) 50vw, 640px"
+              className={styles.comicPoster}
+            />
           </div>
         </section>
 
@@ -260,7 +269,7 @@ export default function Home() {
             ))}
           </nav>
           <nav aria-label="More ways to discover" className={styles.morePaths}>
-            <RhythmRealmLink href="/do-you-ever-wonder#official-video" target="_self" className={outlineButtonClass}>Videos</RhythmRealmLink>
+            <RhythmRealmLink href="/do-you-ever-wonder#official-video" target="_self" className={styles.videoButton}>Videos</RhythmRealmLink>
             <RhythmRealmLink href="/lyrics/do-you-ever-wonder" target="_self" className={outlineButtonClass}>Lyrics</RhythmRealmLink>
             <RhythmRealmLink href="/behind-the-music" target="_self" className={outlineButtonClass}>Behind the Music</RhythmRealmLink>
             <RhythmRealmLink href="https://www.youtube.com/watch?v=pWQU2ojAZFU" className={outlineButtonClass}>Watch “Do You Ever Wonder?” on YouTube <span className={styles.newTab}>(new tab)</span></RhythmRealmLink>
