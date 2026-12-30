@@ -5,7 +5,9 @@ export const motionComicPath = "/comics/the-artist-nobody-heard";
 export const motionComicWatchPath = `${motionComicPath}#watch`;
 export const motionComicVideoPath = "/videos/the-artist-nobody-heard.mp4";
 
-type MotionComicIssue = {
+export type MotionComicIssue = {
+  title: string;
+  synopsis: string;
   number: number;
   anchor: string;
   headingId: string;
@@ -19,6 +21,8 @@ type MotionComicIssue = {
 export const motionComicIssues: readonly MotionComicIssue[] = [
   {
     number: 1,
+    synopsis: "Julian fights to get his music heard in a noisy digital world.",
+    title: "Heard in the Noise",
     anchor: "watch",
     headingId: "motion-comic-title",
     videoPath: motionComicVideoPath,
@@ -29,6 +33,8 @@ export const motionComicIssues: readonly MotionComicIssue[] = [
   },
   {
     number: 2,
+    synopsis: "Julian faces industry pressure and a choice between visibility and ownership.",
+    title: "Unknown Source",
     anchor: "watch-issue-2",
     headingId: "motion-comic-issue-2-title",
     videoPath: "/videos/the-artist-nobody-heard-issue-02.mp4",
@@ -39,6 +45,8 @@ export const motionComicIssues: readonly MotionComicIssue[] = [
   },
   {
     number: 3,
+    synopsis: "Julian finally gets the attention he wanted, but new opportunities force him to confront what visibility, ownership, and independence may cost.",
+    title: "The Price of Attention",
     anchor: "watch-issue-3",
     headingId: "motion-comic-issue-3-title",
     videoPath: "/videos/the-artist-nobody-heard-issue-03.mp4",
@@ -48,3 +56,7 @@ export const motionComicIssues: readonly MotionComicIssue[] = [
     duration: "PT4M57.73S",
   },
 ];
+
+export const issuePath = (issue: MotionComicIssue) => `${motionComicPath}/watch/${issue.number}`;
+export const issueTitle = (issue: MotionComicIssue) =>
+  `${motionComicTitle} — Issue #${issue.number} — ${issue.title}`;
